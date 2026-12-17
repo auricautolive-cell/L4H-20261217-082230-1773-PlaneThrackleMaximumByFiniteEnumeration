@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零个顶点时单射条件自动成立。",
+      "clause": "vertices",
+      "conclusion": "存在性与统一上界合在一起才能确定最大边数。",
+      "definitions": "每个顶点的编号映到互不相同的平面点。",
+      "dependencies": "有限路径的内部交点由标号给出，轮转系统的欧拉条件筛选平面嵌入。",
+      "hypotheses": "端点严格递增且端点对不重复，弧的内部避开所有顶点。",
+      "nonvacuity": "取三个不共线的点并画出三条线段，每对边只在公共端点相交。",
+      "quantifiers": "每一阶均须有一幅达到枚举结果的画法，并约束该阶的所有画法。",
+      "scope_and_credit": "原页提出极值问题，本版利用交点次序法提出有限枚举。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零和一两个端点分别对应不同编号的顶点。",
+      "clause": "arcs",
+      "conclusion": "存在性与统一上界合在一起才能确定最大边数。",
+      "definitions": "实参数曲线光滑且在闭单位区间正则单射。",
+      "dependencies": "有限路径的内部交点由标号给出，轮转系统的欧拉条件筛选平面嵌入。",
+      "hypotheses": "端点严格递增且端点对不重复，弧的内部避开所有顶点。",
+      "nonvacuity": "取三个不共线的点并画出三条线段，每对边只在公共端点相交。",
+      "quantifiers": "每一阶均须有一幅达到枚举结果的画法，并约束该阶的所有画法。",
+      "scope_and_credit": "原页提出极值问题，本版利用交点次序法提出有限枚举。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "共端点的两边已经相交，不能再有内部交点。",
+      "clause": "intersection",
+      "conclusion": "存在性与统一上界合在一起才能确定最大边数。",
+      "definitions": "两条不同边用唯一参数对刻画唯一交点。",
+      "dependencies": "有限路径的内部交点由标号给出，轮转系统的欧拉条件筛选平面嵌入。",
+      "hypotheses": "端点严格递增且端点对不重复，弧的内部避开所有顶点。",
+      "nonvacuity": "取三个不共线的点并画出三条线段，每对边只在公共端点相交。",
+      "quantifiers": "每一阶均须有一幅达到枚举结果的画法，并约束该阶的所有画法。",
+      "scope_and_credit": "原页提出极值问题，本版利用交点次序法提出有限枚举。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "负标量同样会使切线重合，条件也排除这种情况。",
+      "clause": "tangent",
+      "conclusion": "存在性与统一上界合在一起才能确定最大边数。",
+      "definitions": "排除任意实标量倍数，保证两条切线方向不同。",
+      "dependencies": "有限路径的内部交点由标号给出，轮转系统的欧拉条件筛选平面嵌入。",
+      "hypotheses": "端点严格递增且端点对不重复，弧的内部避开所有顶点。",
+      "nonvacuity": "取三个不共线的点并画出三条线段，每对边只在公共端点相交。",
+      "quantifiers": "每一阶均须有一幅达到枚举结果的画法，并约束该阶的所有画法。",
+      "scope_and_credit": "原页提出极值问题，本版利用交点次序法提出有限枚举。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空边集直接通过，单边可加一个私有细分点。",
+      "clause": "attain",
+      "conclusion": "存在性与统一上界合在一起才能确定最大边数。",
+      "definitions": "要求存在一幅边数正好等于算法输出的合法画法。",
+      "dependencies": "有限路径的内部交点由标号给出，轮转系统的欧拉条件筛选平面嵌入。",
+      "hypotheses": "端点严格递增且端点对不重复，弧的内部避开所有顶点。",
+      "nonvacuity": "取三个不共线的点并画出三条线段，每对边只在公共端点相交。",
+      "quantifiers": "每一阶均须有一幅达到枚举结果的画法，并约束该阶的所有画法。",
+      "scope_and_credit": "原页提出极值问题，本版利用交点次序法提出有限枚举。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两个顶点的简单图至多有一条边，三角形可取三边。",
+      "clause": "upper",
+      "conclusion": "存在性与统一上界合在一起才能确定最大边数。",
+      "definitions": "所有可行的边数都必须满足给定的上界。",
+      "dependencies": "有限路径的内部交点由标号给出，轮转系统的欧拉条件筛选平面嵌入。",
+      "hypotheses": "端点严格递增且端点对不重复，弧的内部避开所有顶点。",
+      "nonvacuity": "取三个不共线的点并画出三条线段，每对边只在公共端点相交。",
+      "quantifiers": "每一阶均须有一幅达到枚举结果的画法，并约束该阶的所有画法。",
+      "scope_and_credit": "原页提出极值问题，本版利用交点次序法提出有限枚举。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3c55c40dbe6f7e588e043949e5fe71379de777dae66b81cf18c4deeac40cffc3",
+  "repository": "lean4human/L4H-20261217-082230-1773-PlaneThrackleMaximumByFiniteEnumeration",
+  "reviewer_operation": "site-review-H-u6AcJCF1Yg5odnWg19v0L36eabBNTj6idWOJzWarg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原页问最大边数。枚举保留原图顶点与辅助标号的区分，交叉处要求两路交替，反向后作轮转的轨道数给出面数。每两路恰交一次保证非空细分图连通。零边单独接受。 中英文题面与原文一致，唯一交点包括端点，非零导数与排除共线共同刻画切线限制。",
+  "source_digest": "d296b59b5417f33e6485717a995b76ac95f7a9517574fe2a99ccc0a1dc54cad7",
+  "target_id": "proposition"
+}
