@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "graph of $n$ vertices",
+      "id": "vertices",
+      "lean_fragment": "Function.Injective p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smooth curves",
+      "id": "arcs",
+      "lean_fragment": "ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (c i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly one point",
+      "id": "intersection",
+      "lean_fragment": "∃! z : ℝ × ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "distinct\ntangents",
+      "id": "tangent",
+      "lean_fragment": "deriv (c i) t ≠ r • deriv (c j) u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "maximum number of edges",
+      "id": "attain",
+      "lean_fragment": "possible30 n (answer30 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "maximum number of edges in a thrackle",
+      "id": "upper",
+      "lean_fragment": "possible30 n m → m ≤ answer30 n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b50f0f04975cb1e418d40aba23361d2141903230",
+  "reading": {
+    "en": {
+      "contribution": "A finite calculation gives a candidate maximum at every order, even if Conway’s inequality fails.",
+      "credit": "John Conway posed the question recorded in TOPP. The finite formula here adapts the crossing order test of Radoslav Fulek and János Pach.",
+      "motivation": "Mark the crossings on each edge in order. A walk around a face is determined by reversing a step and taking the next outgoing step. The number of such walks tests whether the marked graph fits on a sphere.",
+      "statement": "For every $n$, the maximum number of edges of a plane thrackle on $n$ vertices equals $A(n)$ from the finite enumeration below. Prove that $A(n)$ is attained and every such drawing has at most $A(n)$ edges.",
+      "title": "Maximum number of edges in a plane thrackle by finite enumeration"
+    },
+    "zh": {
+      "contribution": "即使 Conway 的上界猜想不成立，有限计算也能为每个顶点数给出待验证的最大值。",
+      "credit": "TOPP 将此问题归于 John Conway。这里的有限公式借鉴了 Radoslav Fulek 和 János Pach 按交点次序检验可画性的方法。",
+      "motivation": "沿每条边依次标出交点。沿一个面走时，先反向，再取下一个出发方向。数出这些闭合行走的个数，可以检验标记后的图能否画在球面上。",
+      "statement": "对每个 $n$，证明有 $n$ 个顶点的平面单交图的最大边数等于下述枚举算出的 $A(n)$。须证明存在恰有 $A(n)$ 条边的画法，并且所有画法的边数均不超过 $A(n)$。",
+      "title": "用有限枚举求平面单交图的最大边数"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-082230-1773-PlaneThrackleMaximumByFiniteEnumeration",
+  "review_scope": {
+    "boundary_cases": "The zero case is accepted without a face test. With fewer than two vertices a nonempty path cannot have ordered endpoints. One edge needs only a private subdivision point. Unused labels are excluded from the Euler count.",
+    "correspondence": {
+      "conclusion": "For every $n$, the maximum number of edges of a plane thrackle on $n$ vertices equals $A(n)$ from the finite enumeration below. Prove that $A(n)$ is attained and every such drawing has at most $A(n)$ edges.",
+      "correspondence": "Separate any multiple transverse crossing inside a small disk by generic perturbation, preserving one meeting per pair. Mark each ordinary crossing on both paths and pad each path to m interior labels with private subdivision points. A path has at most m minus one crossings. The total number of distinct interior labels is at most m squared. Distinct ordered endpoint pairs follow from the single common label rule. Every pair of paths meets, so the used graph is connected for positive m. The rotation cycles and edge reversal describe an orientable cellular embedding. Its Euler characteristic is two exactly when its surface is a sphere.",
+      "definitions": "The endpoints are ordered by label and their ordered pairs are unique. Injectivity on the closed interval makes unique parameter pairs equivalent to unique common points. Tangent vectors are nonzero and never proportional at a meeting. Only the interval is drawn. Smooth continuation beyond its endpoints imposes no global incidence conditions.",
+      "hypotheses": "Draw a finite simple graph with $n$ distinct vertices and $m$ edges in the real plane. Edges are regular smooth simple arcs avoiding vertices in their interiors. Each pair meets exactly once, with distinct tangent lines, including at shared endpoints. Test $0\\le m\\le n^2$ and take the largest accepted value as $A(n)$. Accept zero. For positive $m$, enumerate $m$ simple label paths with $m+1$ steps apiece. Endpoints are increasing labels below $n$. Interior labels lie in $[n,n+m^2)$. Each pair of paths shares exactly one label. An interior label lies on at most two paths. Form two directed steps per step. Enumerate permutations of these directed steps with one cycle on the steps leaving each used label. At shared interior labels the two paths alternate around that cycle. Count used labels $V$ and cycles $F$ of reversal followed by the permutation. Accept when some such choice has $V+F=m(m+1)+2$.",
+      "reviewer": "site-review-H-u6AcJCF1Yg5odnWg19v0L36eabBNTj6idWOJzWarg",
+      "scope": "A four-valent shared label has alternating outgoing paths. Draw the paths through it transversely inside a small disk. Smooth private subdivision points and choose distinct tangent lines at original vertices preserving cyclic order. Remove a point in a face and add any isolated vertices off the paths. The equivalence with smooth drawings in both directions is part of the proof obligation. The finite test takes no drawing oracle or real parameters. Each permutation orbit is found within the total number of directed steps.",
+      "source_statement": "For every $n$, the maximum number of edges of a plane thrackle on $n$ vertices equals $A(n)$ from the finite enumeration below. Prove that $A(n)$ is attained and every such drawing has at most $A(n)$ edges."
+    },
+    "dependencies": "Finite products and function spaces, bounded iteration, finite maxima, real smooth curves, derivatives and the correspondence between rotations and embeddings on orientable surfaces.",
+    "domains": "Finite indices for vertices and edges, real parameters in the closed unit interval, real coordinate pairs in the plane.",
+    "nonvacuity": "A single path with two endpoints and one private subdivision point has three used labels, two steps and one face cycle. The empty drawing exists for every number of vertices.",
+    "preparer": "site-publication-b50f0f04975cb1e418d40aba23361d2141903230",
+    "reviewer": "site-review-H-u6AcJCF1Yg5odnWg19v0L36eabBNTj6idWOJzWarg",
+    "source_sha256": "d296b59b5417f33e6485717a995b76ac95f7a9517574fe2a99ccc0a1dc54cad7",
+    "target_digest": "12c8ac726284f193968ad00c6cb53183edcb0f4a9838ca1763b213a07a3af75c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John Conway"
+    ],
+    "locator": "Problem 30, Statement, maximum number of edges",
+    "path": "README.md",
+    "prior_credit": "John Conway posed the question recorded in TOPP. The finite formula here adapts the crossing order test of Radoslav Fulek and János Pach.",
+    "revision": "b50f0f04975cb1e418d40aba23361d2141903230",
+    "sha256": "d296b59b5417f33e6485717a995b76ac95f7a9517574fe2a99ccc0a1dc54cad7"
+  },
+  "source_digest": "d296b59b5417f33e6485717a995b76ac95f7a9517574fe2a99ccc0a1dc54cad7",
+  "sources": {
+    "README.md": {
+      "sha256": "d296b59b5417f33e6485717a995b76ac95f7a9517574fe2a99ccc0a1dc54cad7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Calculus.ContDiff.Basic\nimport Mathlib.Analysis.Calculus.Deriv.Basic\n\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Fintype.Prod\nimport Mathlib.Data.Finset.Max\nimport Mathlib.Data.Finset.Image\nimport Mathlib.Data.Finset.Range\n\nabbrev P30 := ℝ × ℝ\n\ndef drawing30 {n m : ℕ} (p : Fin n → P30) (a b : Fin m → Fin n)\n    (c : Fin m → ℝ → P30) : Prop :=\n  Function.Injective p ∧ (∀ i, a i < b i) ∧\n  Function.Injective (fun i => (a i, b i)) ∧\n  (∀ i, c i 0 = p (a i) ∧ c i 1 = p (b i) ∧\n    ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (c i) ∧ Set.InjOn (c i) (Set.Icc 0 1) ∧\n    (∀ t ∈ Set.Icc (0 : ℝ) 1, deriv (c i) t ≠ 0) ∧\n    ∀ t ∈ Set.Ioo (0 : ℝ) 1, ∀ v, c i t ≠ p v) ∧\n  ∀ i j, i ≠ j →\n    (∃! z : ℝ × ℝ, z.1 ∈ Set.Icc (0 : ℝ) 1 ∧ z.2 ∈ Set.Icc (0 : ℝ) 1 ∧\n      c i z.1 = c j z.2) ∧\n    ∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ u ∈ Set.Icc (0 : ℝ) 1, c i t = c j u →\n      ∀ r : ℝ, deriv (c i) t ≠ r • deriv (c j) u\n\ndef possible30 (n m : ℕ) : Prop :=\n  ∃ (p : Fin n → P30) (a b : Fin m → Fin n) (c : Fin m → ℝ → P30),\n    drawing30 p a b c\n\nabbrev Label30 (n m : ℕ) := Fin (n + m*m)\nabbrev Path30 (n m : ℕ) := Fin m → Fin (m+2) → Label30 n m\nabbrev Dart30 (m : ℕ) := Fin m × Fin (m+1) × Bool\n\ndef tail30 {n m : ℕ} (w : Path30 n m) (d : Dart30 m) : Label30 n m :=\n  w d.1 (if d.2.2 then d.2.1.succ else d.2.1.castSucc)\n\ndef across30 {m : ℕ} (d : Dart30 m) : Dart30 m := (d.1,d.2.1,!d.2.2)\n\ndef orbit30 {m : ℕ} (r : Dart30 m → Dart30 m) (d : Dart30 m) : Finset (Dart30 m) :=\n  (Finset.range (2*m*(m+1)+1)).image (fun k => (r^[k]) d)\n\ndef valid30 {n m : ℕ} (w : Path30 n m) (r : Dart30 m → Dart30 m) : Bool :=\n  decide ((∀ i u v, w i u = w i v → u = v)) &&\n  decide ((∀ i u, (w i u).val < n ↔ u = 0 ∨ u = Fin.last (m+1))) &&\n  decide ((∀ i, w i 0 < w i (Fin.last (m+1)))) &&\n  decide ((∀ i j, i ≠ j →\n      ((Finset.univ.image (w i)) ∩ (Finset.univ.image (w j))).card = 1)) &&\n  decide ((∀ i j k u v t, i ≠ j → i ≠ k → j ≠ k →\n      w i u = w j v → w i u = w k t → (w i u).val < n)) &&\n  decide ((∀ d e, r d = r e → d = e)) &&\n  decide ((∀ d e, tail30 w d = tail30 w e ↔ e ∈ orbit30 r d)) &&\n  decide ((∀ d e, d.1 ≠ e.1 → n ≤ (tail30 w d).val → tail30 w d = tail30 w e →\n      (r d).1 ≠ d.1)) &&\n  decide ((Finset.univ.image (tail30 w)).card +\n      (Finset.univ.image (orbit30 (fun d => r (across30 d)))).card = m*(m+1)+2)\n\ndef accepts30 (n m : ℕ) : Bool :=\n  decide (m = 0) || decide (∃ (w : Path30 n m) (r : Dart30 m → Dart30 m), valid30 w r = true)\n\ndef answer30 (n : ℕ) : ℕ :=\n  ((Finset.range (n*n+1)).filter (fun m => accepts30 n m)).sup id\n\ndef wishpool_target_prop : Prop :=\n  ∀ n, possible30 n (answer30 n) ∧ ∀ m, possible30 n m → m ≤ answer30 n",
+    "state": "preparing",
+    "target_digest": "12c8ac726284f193968ad00c6cb53183edcb0f4a9838ca1763b213a07a3af75c"
+  },
+  "target_id": "proposition"
+}
