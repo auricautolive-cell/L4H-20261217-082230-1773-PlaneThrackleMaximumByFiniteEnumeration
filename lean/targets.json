@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "12c8ac726284f193968ad00c6cb53183edcb0f4a9838ca1763b213a07a3af75c",
-      "source": {
-        "revision": "b50f0f04975cb1e418d40aba23361d2141903230",
-        "path": "README.md",
-        "sha256": "d296b59b5417f33e6485717a995b76ac95f7a9517574fe2a99ccc0a1dc54cad7",
-        "authors": [
-          "John Conway"
-        ],
-        "locator": "Problem 30, Statement, maximum number of edges",
-        "prior_credit": "John Conway posed the question recorded in TOPP. The finite formula here adapts the crossing order test of Radoslav Fulek and János Pach."
-      },
       "reading": {
         "en": {
           "statement": "For every $n$, the maximum number of edges of a plane thrackle on $n$ vertices equals $A(n)$ from the finite enumeration below. Prove that $A(n)$ is attained and every such drawing has at most $A(n)$ edges.",
@@ -35,7 +23,43 @@
           "title": "用有限枚举求平面单交图的最大边数",
           "value": "即使 Conway 的上界猜想不成立，有限计算也能为每个顶点数给出待验证的最大值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The zero case is accepted without a face test. With fewer than two vertices a nonempty path cannot have ordered endpoints. One edge needs only a private subdivision point. Unused labels are excluded from the Euler count.",
+        "correspondence": {
+          "conclusion": "For every $n$, the maximum number of edges of a plane thrackle on $n$ vertices equals $A(n)$ from the finite enumeration below. Prove that $A(n)$ is attained and every such drawing has at most $A(n)$ edges.",
+          "correspondence": "Separate any multiple transverse crossing inside a small disk by generic perturbation, preserving one meeting per pair. Mark each ordinary crossing on both paths and pad each path to m interior labels with private subdivision points. A path has at most m minus one crossings. The total number of distinct interior labels is at most m squared. Distinct ordered endpoint pairs follow from the single common label rule. Every pair of paths meets, so the used graph is connected for positive m. The rotation cycles and edge reversal describe an orientable cellular embedding. Its Euler characteristic is two exactly when its surface is a sphere.",
+          "definitions": "The endpoints are ordered by label and their ordered pairs are unique. Injectivity on the closed interval makes unique parameter pairs equivalent to unique common points. Tangent vectors are nonzero and never proportional at a meeting. Only the interval is drawn. Smooth continuation beyond its endpoints imposes no global incidence conditions.",
+          "hypotheses": "Draw a finite simple graph with $n$ distinct vertices and $m$ edges in the real plane. Edges are regular smooth simple arcs avoiding vertices in their interiors. Each pair meets exactly once, with distinct tangent lines, including at shared endpoints. Test $0\\le m\\le n^2$ and take the largest accepted value as $A(n)$. Accept zero. For positive $m$, enumerate $m$ simple label paths with $m+1$ steps apiece. Endpoints are increasing labels below $n$. Interior labels lie in $[n,n+m^2)$. Each pair of paths shares exactly one label. An interior label lies on at most two paths. Form two directed steps per step. Enumerate permutations of these directed steps with one cycle on the steps leaving each used label. At shared interior labels the two paths alternate around that cycle. Count used labels $V$ and cycles $F$ of reversal followed by the permutation. Accept when some such choice has $V+F=m(m+1)+2$.",
+          "reviewer": "site-review-H-u6AcJCF1Yg5odnWg19v0L36eabBNTj6idWOJzWarg",
+          "scope": "A four-valent shared label has alternating outgoing paths. Draw the paths through it transversely inside a small disk. Smooth private subdivision points and choose distinct tangent lines at original vertices preserving cyclic order. Remove a point in a face and add any isolated vertices off the paths. The equivalence with smooth drawings in both directions is part of the proof obligation. The finite test takes no drawing oracle or real parameters. Each permutation orbit is found within the total number of directed steps.",
+          "source_statement": "For every $n$, the maximum number of edges of a plane thrackle on $n$ vertices equals $A(n)$ from the finite enumeration below. Prove that $A(n)$ is attained and every such drawing has at most $A(n)$ edges."
+        },
+        "dependencies": "Finite products and function spaces, bounded iteration, finite maxima, real smooth curves, derivatives and the correspondence between rotations and embeddings on orientable surfaces.",
+        "domains": "Finite indices for vertices and edges, real parameters in the closed unit interval, real coordinate pairs in the plane.",
+        "evidence": {
+          "audit_sha256": "c8d7236765c9d1beb89e5bc32e5d151f61af9289faac693bd47942758f6219f0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3c55c40dbe6f7e588e043949e5fe71379de777dae66b81cf18c4deeac40cffc3"
+        },
+        "nonvacuity": "A single path with two endpoints and one private subdivision point has three used labels, two steps and one face cycle. The empty drawing exists for every number of vertices.",
+        "preparer": "site-publication-b50f0f04975cb1e418d40aba23361d2141903230",
+        "reviewer": "site-review-H-u6AcJCF1Yg5odnWg19v0L36eabBNTj6idWOJzWarg",
+        "source_sha256": "d296b59b5417f33e6485717a995b76ac95f7a9517574fe2a99ccc0a1dc54cad7",
+        "target_digest": "12c8ac726284f193968ad00c6cb53183edcb0f4a9838ca1763b213a07a3af75c"
+      },
+      "source": {
+        "authors": [
+          "John Conway"
+        ],
+        "locator": "Problem 30, Statement, maximum number of edges",
+        "path": "README.md",
+        "prior_credit": "John Conway posed the question recorded in TOPP. The finite formula here adapts the crossing order test of Radoslav Fulek and János Pach.",
+        "revision": "b50f0f04975cb1e418d40aba23361d2141903230",
+        "sha256": "d296b59b5417f33e6485717a995b76ac95f7a9517574fe2a99ccc0a1dc54cad7"
+      },
+      "state": "ready",
+      "target_digest": "12c8ac726284f193968ad00c6cb53183edcb0f4a9838ca1763b213a07a3af75c"
     }
   }
 }
