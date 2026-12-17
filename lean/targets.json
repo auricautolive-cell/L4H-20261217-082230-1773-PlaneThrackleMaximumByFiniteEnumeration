@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-082230-1773-PlaneThrackleMaximumByFiniteEnumeration",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "12c8ac726284f193968ad00c6cb53183edcb0f4a9838ca1763b213a07a3af75c",
+      "source": {
+        "revision": "b50f0f04975cb1e418d40aba23361d2141903230",
+        "path": "README.md",
+        "sha256": "d296b59b5417f33e6485717a995b76ac95f7a9517574fe2a99ccc0a1dc54cad7",
+        "authors": [
+          "John Conway"
+        ],
+        "locator": "Problem 30, Statement, maximum number of edges",
+        "prior_credit": "John Conway posed the question recorded in TOPP. The finite formula here adapts the crossing order test of Radoslav Fulek and János Pach."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every $n$, the maximum number of edges of a plane thrackle on $n$ vertices equals $A(n)$ from the finite enumeration below. Prove that $A(n)$ is attained and every such drawing has at most $A(n)$ edges.",
+          "title": "Maximum number of edges in a plane thrackle by finite enumeration",
+          "value": "A finite calculation gives a candidate maximum at every order, even if Conway’s inequality fails."
+        },
+        "zh": {
+          "statement": "对每个 $n$，证明有 $n$ 个顶点的平面单交图的最大边数等于下述枚举算出的 $A(n)$。须证明存在恰有 $A(n)$ 条边的画法，并且所有画法的边数均不超过 $A(n)$。",
+          "title": "用有限枚举求平面单交图的最大边数",
+          "value": "即使 Conway 的上界猜想不成立，有限计算也能为每个顶点数给出待验证的最大值。"
+        }
+      }
+    }
+  }
 }
