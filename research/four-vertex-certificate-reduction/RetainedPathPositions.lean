@@ -15,7 +15,7 @@ theorem mem_retainedPositions {n m : ℕ} (w : Path30 n m) (i : Fin m)
   classical
   simp [retainedPositions]
 
-private theorem retained_sorted {n m : ℕ} (w : Path30 n m) (i : Fin m) :
+theorem retained_sorted {n m : ℕ} (w : Path30 n m) (i : Fin m) :
     (retainedPositions w i).SortedLT := by
   classical
   exact List.sortedLT_iff_pairwise.mpr ((List.sortedLT_finRange _).pairwise.sublist List.filter_sublist)
@@ -38,7 +38,7 @@ theorem retained_internal_iff_shared {n m : ℕ}
   · rintro ⟨j, v, distinct, shared⟩ privateLabel
     exact distinct (privateLabel.2 i j u v rfl shared.symm)
 
-private theorem endpoint_positions {n m : ℕ}
+theorem endpoint_positions {n m : ℕ}
     {w : Path30 n m} {r : Dart30 m → Dart30 m} (valid : valid30 w r = true) (i : Fin m) :
     0 ∈ retainedPositions w i ∧ Fin.last (m + 1) ∈ retainedPositions w i := by
   simp only [valid30, Bool.and_eq_true, decide_eq_true_eq, and_assoc] at valid

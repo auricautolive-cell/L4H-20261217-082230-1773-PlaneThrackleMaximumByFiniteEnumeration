@@ -37,7 +37,8 @@ done
 for module in EdgeReindexing CrossingPartners PrivateSubdivisionRotation SuppressDart \
     PrivateFaceCompression FaceMeetsRetainedLabel FirstReturnPermutation CompressedFaceCount \
     CompressedFaceStep FourVertexEdgeList RetainedPathPositions FourVertexLabels FourVertexPathMatch \
-    ReducedFaceMarking; do
+    ReducedFaceMarking RetainedDartPosition CompressedDartPosition FlattenedListIndex \
+    ReducedDartOrder FourVertexDartNumbering CycleOrder ReducedVertexCycles NumberedFaceTable; do
   lake env lean --root="$source_dir" --trust=0 -DwarningAsError=true \
     -o "$work/$module.olean" "$source_dir/$module.lean"
 done
