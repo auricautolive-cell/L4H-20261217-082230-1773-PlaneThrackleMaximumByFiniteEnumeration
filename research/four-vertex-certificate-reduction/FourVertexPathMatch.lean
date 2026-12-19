@@ -19,6 +19,25 @@ private theorem normalize_matches {m : ℕ}
   · rename_i fails
     exact (fails ⟨number, matchNumber⟩).elim
 
+theorem normalizedLabel_corresponds {m : ℕ} {w : Path30 4 m}
+    (i : Fin m) (u : Fin (m + 2)) (retained : u ∈ retainedPositions w i) :
+    LabelCorresponds w (w i u) (normalizedLabel w (w i u)) := by
+  classical
+  unfold normalizedLabel
+  split
+  · rename_i existsNumber
+    exact Classical.choose_spec existsNumber
+  · rename_i missing
+    exact (missing (retained_label_corresponds w i u retained)).elim
+
+theorem normalizedLabel_internal {m : ℕ} {w : Path30 4 m} {label : Label30 4 m}
+    (corresponds : LabelCorresponds w label (normalizedLabel w label))
+    (internal : 4 ≤ normalizedLabel w label) : 4 ≤ label.val := by
+  rcases corresponds with ⟨vertex, eq⟩ | ⟨inside, _⟩
+  · rw [eq] at internal
+    omega
+  · exact inside
+
 private theorem disjoint_agrees {m : ℕ} (w : Path30 4 m) (i j : Fin m) :
     ReducedFourVertex.disjoint (endpointPair w i) (endpointPair w j) = true ↔
       EndpointsDisjoint w i j := by

@@ -4,7 +4,9 @@ Lean verifies that a four-vertex certificate accepted by `valid30` can have its 
 
 The compressed face permutation preserves the number of original faces. Its first return follows the original edge as far as the first retained label and then applies that label's original rotation. The four-edge certificate in `FourVertexPartnerExamples.lean` has three faces after compression.
 
-`fourVertexDartNumbering_entry` matches each retained original dart to the corresponding array entry, with its original edge and normalized tail label. `reduced_numbered_face_count` shows that the enumeration produces a table with the correct face count when the supplied rotation has one cycle per label, alternates at crossings, and composes with the numbered edge reversal to give the face permutation. `ReducedFaceExample.lean` checks an enumerated rotation with three faces. The transport of the frozen rotation and compressed face step into those table hypotheses, and the general correspondence with smooth drawings, remain open. [Research discussion](https://github.com/lean4human/L4H-20261217-082230-1773-PlaneThrackleMaximumByFiniteEnumeration/issues/3)
+`fourVertexDartNumbering_entry` matches each retained original dart to the corresponding array entry, with its original edge and normalized tail label. The numbering carries the vertex cycles and crossing alternation into the enumerator. The numbered edge reversal followed by the vertex turn agrees with the compressed face step. Thus `four_vertex_reduced_face_match` produces an enumerated table with the original face count.
+
+`four_vertex_reduced_euler_match` shows that this table passes the reduced Euler test. Each removed private vertex has two darts, so the vertex count and segment count both decrease by one per removed vertex. The five- and six-edge scans each have zero Euler matches, while the frozen test accepts the four-edge witness. Together these give `enumeration_answer_four : answer30 4 = 4`. The general correspondence with smooth drawings remains open. [Research discussion](https://github.com/lean4human/L4H-20261217-082230-1773-PlaneThrackleMaximumByFiniteEnumeration/issues/3)
 
 ## Check the supplement
 

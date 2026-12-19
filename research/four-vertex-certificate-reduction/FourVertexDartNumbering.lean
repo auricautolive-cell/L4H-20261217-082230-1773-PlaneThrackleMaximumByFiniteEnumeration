@@ -1,4 +1,5 @@
 import CompressedDartPosition
+import CompressedEdgeReversal
 import FlattenedListIndex
 import FourVertexPathMatch
 import ReducedDartOrder
@@ -172,7 +173,32 @@ theorem fourVertexDartNumbering_entry {m : ℕ}
       simpa only [compressedTailPosition, side, Bool.toNat_true] using coordinates.2.2
     simpa only [index, start, coordinates.1] using dart
 
+/-- The enumerator's even-odd reversal is exactly compressed edge reversal. -/
+theorem fourVertexDartNumbering_reverse {m : ℕ}
+    {w : Path30 4 m} {r : Dart30 m → Dart30 m} (valid : valid30 w r = true)
+    (edges : List ReducedFourVertex.Edge) (length : edges.length = m)
+    (rowsMatch : ∀ (i : Fin m) (h : i.val < edges.length), edges[i.val] = endpointPair w i)
+    (d : RetainedDart w) :
+    let numbers := fourVertexDartNumbering valid edges length rowsMatch
+    ReducedFourVertex.reverseDart (numbers d).val =
+      (numbers (compressedEdgeReversal valid d)).val := by
+  dsimp only
+  let compression := retainedDartCompression valid
+  let compressed := compression d
+  have flipped : compression (compressedEdgeReversal valid d) =
+      reverseCompressedDirection w compressed := by
+    change compression (compression.symm (reverseCompressedDirection w compressed)) = _
+    exact compression.apply_symm_apply _
+  let chart := fourVertexSegmentNumber valid edges length rowsMatch
+  let number (x : CompressedDirection w) :=
+    reducedDartNumber edges (chart ⟨x.1, x.2.1⟩, x.2.2)
+  change ReducedFourVertex.reverseDart (number (compression d)).val =
+    (number (compression (compressedEdgeReversal valid d))).val
+  rw [flipped]
+  exact reducedDartNumber_reverse edges (chart ⟨compressed.1, compressed.2.1⟩) compressed.2.2
+
 #print axioms fourVertexDartNumbering
 #print axioms fourVertexDartNumbering_entry
+#print axioms fourVertexDartNumbering_reverse
 
 end ThrackleEnumeration

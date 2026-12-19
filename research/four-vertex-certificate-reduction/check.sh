@@ -38,9 +38,10 @@ for module in EdgeReindexing CrossingPartners PrivateSubdivisionRotation Suppres
     PrivateFaceCompression FaceMeetsRetainedLabel FirstReturnPermutation CompressedFaceCount \
     CompressedFaceStep FourVertexEdgeList RetainedPathPositions FourVertexLabels FourVertexPathMatch \
     ReducedFaceMarking RetainedDartPosition CompressedDartPosition FlattenedListIndex \
-    ReducedDartOrder FourVertexDartNumbering CycleOrder ReducedVertexCycles NumberedFaceTable; do
+    ReducedDartOrder RetainedCertificateRotation CompressedEdgeReversal FourVertexDartNumbering \
+    CycleOrder ReducedVertexCycles NumberedFaceTable NumberedCertificateRotation \
+    EulerCountReduction FourVertexFaceMatch FourVertexPartnerExamples FourVertexAnswer; do
   lake env lean --root="$source_dir" --trust=0 -DwarningAsError=true \
     -o "$work/$module.olean" "$source_dir/$module.lean"
 done
-lake env lean --root="$source_dir" --trust=0 -DwarningAsError=true "$source_dir/FourVertexPartnerExamples.lean"
 lake env lean --root="$source_dir" --trust=0 -DwarningAsError=true "$source_dir/ReducedFaceExample.lean"

@@ -63,7 +63,7 @@ theorem suppressDart_apply (f : Perm D) (deleted : D) (x : {d : D // d ≠ delet
     rw [retained] at remains
     exact remains
 
-private def faceCyclesPermCongr {A B : Type*} (names : A ≃ B) (f : Perm A) :
+def faceCyclesPermCongr {A B : Type*} (names : A ≃ B) (f : Perm A) :
     Quotient (Perm.SameCycle.setoid f) ≃
       Quotient (Perm.SameCycle.setoid (names.permCongrHom f)) := by
   apply Quotient.congr names
