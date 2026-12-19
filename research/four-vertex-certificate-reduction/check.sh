@@ -36,8 +36,10 @@ for module in Target FaceSubdivision ReducedFourVertex; do
 done
 for module in EdgeReindexing CrossingPartners PrivateSubdivisionRotation SuppressDart \
     PrivateFaceCompression FaceMeetsRetainedLabel FirstReturnPermutation CompressedFaceCount \
-    CompressedFaceStep FourVertexEdgeList RetainedPathPositions FourVertexLabels FourVertexPathMatch; do
+    CompressedFaceStep FourVertexEdgeList RetainedPathPositions FourVertexLabels FourVertexPathMatch \
+    ReducedFaceMarking; do
   lake env lean --root="$source_dir" --trust=0 -DwarningAsError=true \
     -o "$work/$module.olean" "$source_dir/$module.lean"
 done
 lake env lean --root="$source_dir" --trust=0 -DwarningAsError=true "$source_dir/FourVertexPartnerExamples.lean"
+lake env lean --root="$source_dir" --trust=0 -DwarningAsError=true "$source_dir/ReducedFaceExample.lean"
